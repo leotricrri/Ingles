@@ -69,7 +69,11 @@ async function generarContenidoIA() {
   Incluye 3 preguntas de comprensión y 5 palabras clave extraídas de la historia (con 3 opciones en español donde 'correcta' es el índice 0, 1 o 2).`;
 
   try {
-    const response = await fetch(`https://googleapis.com{apiKey}`, {
+    const host = "https://googleapis.com";
+    const ruta = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+    const url = "https://" + host + ruta + apiKey;
+
+    const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
