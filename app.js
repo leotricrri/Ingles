@@ -38,7 +38,7 @@ function guardarApiKey() {
   document.getElementById('estado-api').textContent = '✅ Clave guardada en tu celular.';
 }
 
-// CONEXIÓN CON GEMINI API
+// CONEXIÓN CON GEMINI API (CON RESPALDO AUTOMÁTICO DE MODELOS)
 async function generarContenidoIA() {
   const apiKey = localStorage.getItem('gemini_api_key');
   if (!apiKey) {
@@ -69,21 +69,25 @@ async function generarContenidoIA() {
   Incluye 3 preguntas de comprensión y 5 palabras clave extraídas de la historia (con 3 opciones en español donde 'correcta' es el índice 0, 1 o 2).`;
 
   try {
-    const sub = "generativelanguage";
-    const dom = ".googleapis.com";
-    const ruta = "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=";
-    const url = "https://" + sub + dom + ruta + apiKey;
+    const modelos = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+    let data = null;
 
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json" }
-      })
-    });
+    for (const mod of modelos) {
+      const sub = "generativelanguage";
+      const dom = ".googleapis.com";
+      const ruta = `/v1beta/models/${mod}:generateContent?key=`;
+      const response = await fetch("https://" + sub + dom + ruta + apiKey, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json" }
+        })
+      });
+      data = await response.json();
+      if (!data.error) break;
+    }
 
-    const data = await response.json();
     if (data.error) throw new Error(data.error.message);
 
     const resultado = JSON.parse(data.candidates[0].content.parts[0].text);
