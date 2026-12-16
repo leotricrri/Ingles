@@ -71,7 +71,7 @@ async function generarContenidoIA() {
   try {
     const sub = "generativelanguage";
     const dom = ".googleapis.com";
-    const ruta = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+    const ruta = "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=";
     const url = "https://" + sub + dom + ruta + apiKey;
 
     const response = await fetch(url, {
