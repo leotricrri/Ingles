@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Mi App de Inglés</title>
+        <link rel="stylesheet" href="style.css">
+        </head>
+        <body>
+          <header>
+              <h1>English Practice</h1>
+                  <nav>
+                        <button onclick="mostrarSeccion('lectura')" class="active" id="btn-lectura">📖 Lectura</button>
+                              <button onclick="mostrarSeccion('juego')" id="btn-juego">🎮 Vocabulario</button>
+                                  </nav>
+                                    </header>
+
+                                      <main>
+                                          <!-- SECCIÓN LECTURA Y AUDIO -->
+                                              <section id="sec-lectura">
+                                                    <div class="card">
+                                                            <h2 id="titulo-historia">Cargando historia...</h2>
+                                                                    <div class="controles-audio">
+                                                                              <button onclick="leerTexto()">▶️ Escuchar</button>
+                                                                                        <button onclick="pausarTexto()">⏸️ Pausar</button>
+                                                                                                  <button onclick="detenerTexto()">⏹️ Detener</button>
+                                                                                                            <select id="velocidad" onchange="detenerTexto()">
+                                                                                                                        <option value="0.8">0.8x (Lento)</option>
+                                                                                                                                    <option value="1" selected>1.0x (Normal)</option>
+                                                                                                                                                <option value="1.2">1.2x (Rápido)</option>
+                                                                                                                                                          </select>
+                                                                                                                                                                  </div>
+                                                                                                                                                                          <p id="texto-historia"></p>
+                                                                                                                                                                                </div>
+
+                                                                                                                                                                                      <div class="card" id="contenedor-preguntas">
+                                                                                                                                                                                              <h3>Comprensión lectora</h3>
+                                                                                                                                                                                                      <div id="preguntas"></div>
+                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                </section>
+
+                                                                                                                                                                                                                    <!-- SECCIÓN JUEGO DE VOCABULARIO -->
+                                                                                                                                                                                                                        <section id="sec-juego" class="oculto">
+                                                                                                                                                                                                                              <div class="card">
+                                                                                                                                                                                                                                      <h3>¿Qué significa esta palabra?</h3>
+                                                                                                                                                                                                                                              <p class="palabra-destacada" id="palabra-reto">...</p>
+                                                                                                                                                                                                                                                      <p class="ejemplo" id="ejemplo-reto">...</p>
+                                                                                                                                                                                                                                                              <div id="opciones-juego" class="grid-opciones"></div>
+                                                                                                                                                                                                                                                                      <p id="feedback-juego"></p>
+                                                                                                                                                                                                                                                                              <button onclick="cargarPreguntaJuego()" class="btn-siguiente">Siguiente palabra ➡️</button>
+                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                        </section>
+                                                                                                                                                                                                                                                                                          </main>
+
+                                                                                                                                                                                                                                                                                            <script src="app.js"></script>
+                                                                                                                                                                                                                                                                                            </body>
+                                                                                                                                                                                                                                                                                            </html>
+                                                                                                                                                                                                                                                                                            
